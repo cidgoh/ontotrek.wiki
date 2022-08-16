@@ -33,3 +33,13 @@ Then in /js folder, regenerate bundle.js based on super-basic index.js
   > browserify index.js -o bundle.js
 
 That should do it!
+
+# Loading an ontology
+
+A number of OBOFoundry ontologies are included in Ontotrek. They can be loaded using the dropdown menu.
+
+![](https://github.com/cidgoh/ontotrek/blob/master/docs/images/ontology_selection.png)
+
+You can also provide your own ontology URL.  The ontology should be formatted as an OWL rdf/xml file. Currently all terms which are owl:subClassOf owl:Thing are retrieved. If subclasses are inferred in your ontology, you will need to create an explicit version of it by using a reasoner and saving the output to an OWL file.
+
+Once an ontology is loaded, a snapshot of the ontology can be downloaded as a JSON file. This JSON file can also be uploaded as an alternative to loading an ontology. This method is much quicker as there is the entire ontology is rendered immediately, rather than built from the root. A loaded ontology can be re-render to rebuild it from scratch.  
